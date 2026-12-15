@@ -3,6 +3,7 @@ import Reveal from "@/components/reveal";
 
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import SplitReveal from "@/components/split-reveal";
 
 const FAQS = [
   {
@@ -39,9 +40,9 @@ export function Faq() {
       <div className="grid gap-10 sm:gap-16 lg:grid-cols-[1fr_1.4fr]">
         <Reveal>
           <p className="label">FAQ</p>
-          <h2 className="display mt-5 text-4xl sm:text-5xl">
+          <SplitReveal as="h2" className="display mt-5 text-4xl sm:text-5xl">
             Questions, answered plainly.
-          </h2>
+          </SplitReveal>
           <p className="mt-6 max-w-sm text-lg leading-8 text-ink/70">
             Something else on your mind?{" "}
             <a href="mailto:hello@signsense.app" className="text-ink underline underline-offset-4 hover:text-brand-500">

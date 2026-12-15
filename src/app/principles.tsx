@@ -2,6 +2,7 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/reveal";
+import SplitReveal from "@/components/split-reveal";
 
 // Commitments, in plain language.
 const PRINCIPLES = [
@@ -24,9 +25,9 @@ export default function Principles() {
         </div>
         <div className="mt-8 grid gap-y-10 lg:grid-cols-12 lg:gap-x-10">
           <Reveal className="lg:col-span-4">
-            <h2 id="promise-heading" className="display text-4xl sm:text-6xl">
+            <SplitReveal as="h2" id="promise-heading" className="display text-4xl sm:text-6xl">
               Trust is <span className="italic text-brand-500">earned.</span>
-            </h2>
+            </SplitReveal>
             <p className="mt-5 max-w-sm text-lg leading-8 text-ink/70">Four commitments we hold ourselves to, written plainly.</p>
           </Reveal>
 

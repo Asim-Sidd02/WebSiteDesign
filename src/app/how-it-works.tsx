@@ -4,6 +4,8 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/reveal";
 import { SIGN_COUNT } from "@/components/sign-stats";
+import SplitReveal from "@/components/split-reveal";
+import VantaNet from "@/components/vanta-net";
 
 const STEPS = [
   { title: "You sign", tag: "Camera", ms: 7000, body: "Sign in front of your camera, the way you normally would. Your words appear as text, and can be spoken aloud." },
@@ -186,12 +188,8 @@ export default function HowItWorks() {
 
   return (
     <section ref={sectionRef} id="how" aria-labelledby="how-heading" className="relative overflow-hidden bg-ink text-white">
-      {/* Editorial column rules instead of glows */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto grid max-w-7xl grid-cols-4 px-5 sm:px-8 lg:grid-cols-12">
-        {Array.from({ length: 12 }).map((_, i) => (
-          <span key={i} className={`border-l border-white/[0.04] ${i >= 4 ? "hidden lg:block" : ""} ${i === 11 ? "border-r" : ""}`} />
-        ))}
-      </div>
+      {/* Vanta NET: drifting points and lines, like hand-tracking landmarks; faded so it stays in the background */}
+      <VantaNet className="opacity-[0.35] [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)]" />
 
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="rule border-white/20 text-lotus-400">
@@ -201,9 +199,9 @@ export default function HowItWorks() {
 
         <div className="mt-8 grid items-end gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <h2 id="how-heading" className="display text-4xl sm:text-6xl">
+            <SplitReveal as="h2" id="how-heading" className="display text-4xl sm:text-6xl">
               Three steps, in <span className="text-lotus-400">both</span> directions.
-            </h2>
+            </SplitReveal>
           </Reveal>
           <p className="text-lg leading-8 text-white/60 lg:col-span-5 lg:pb-2">
             Signs become text and speech. Speech becomes signs. Pick a step to see it in action.

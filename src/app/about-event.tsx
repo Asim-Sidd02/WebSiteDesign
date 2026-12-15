@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/reveal";
 import SpotlightCard from "@/components/spotlight-card";
 import { SIGN_COUNT } from "@/components/sign-stats";
+import SplitReveal from "@/components/split-reveal";
 
 // Each feature carries an honest status, so nobody plans around something that isn't ready yet.
 function Status({ live, dark, children }: { live?: boolean; dark?: boolean; children: React.ReactNode }) {
@@ -103,9 +104,9 @@ export function AboutEvent() {
       <Reveal className="grid items-end gap-6 lg:grid-cols-2">
         <div>
           <p className="label">What you can do &middot; 03</p>
-          <h2 id="features-heading" className="display mt-4 text-4xl sm:text-6xl">
+          <SplitReveal as="h2" id="features-heading" className="display mt-4 text-4xl sm:text-6xl">
             Some of it works <span className="italic text-brand-500">today.</span>
-          </h2>
+          </SplitReveal>
         </div>
         <p className="lead lg:pb-2">The rest is being built. Every feature is labelled, so you always know what to expect.</p>
       </Reveal>

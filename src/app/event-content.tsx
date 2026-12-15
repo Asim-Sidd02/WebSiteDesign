@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/components/reveal";
+import SplitReveal from "@/components/split-reveal";
+import Parallax from "@/components/parallax";
 
 const USE_CASES = [
   {
@@ -37,9 +39,9 @@ export function EventContent() {
       </div>
 
       <Reveal className="mt-10 max-w-2xl">
-        <h2 id="use-heading" className="display text-4xl sm:text-5xl">
+        <SplitReveal as="h2" id="use-heading" className="display text-4xl sm:text-5xl">
           Wherever the conversation happens.
-        </h2>
+        </SplitReveal>
         <p className="mt-4 text-lg leading-8 text-ink/65">At home, at work and at events.</p>
       </Reveal>
 
@@ -48,13 +50,16 @@ export function EventContent() {
           <Reveal key={item.tag} delay={i * 80} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white transition-shadow duration-300 hover:shadow-[0_20px_40px_-20px_rgba(12,31,34,0.25)]">
               <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+                {/* Photo drifts gently inside its frame as the page scrolls */}
+                <Parallax amount={6} className="absolute inset-x-0 -inset-y-[8%]">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                </Parallax>
               </div>
 
               <div className="flex flex-1 flex-col p-6">

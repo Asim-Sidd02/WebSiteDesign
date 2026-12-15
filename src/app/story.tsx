@@ -2,6 +2,7 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/reveal";
+import SplitReveal from "@/components/split-reveal";
 
 type Line = { from: "me" | "them"; kind: "sign" | "text" | "voice"; text: string };
 
@@ -103,9 +104,9 @@ export default function Story() {
 
       <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-x-10">
         <Reveal className="lg:col-span-5">
-          <h2 id="who-heading" className="display text-4xl sm:text-5xl">
+          <SplitReveal as="h2" id="who-heading" className="display text-4xl sm:text-5xl">
             A conversation has <em className="text-brand-500">two sides.</em>
-          </h2>
+          </SplitReveal>
           <p className="mt-5 text-lg leading-8 text-ink/70">
             Millions of people in India sign, but very few hearing people know ISL. Pick who you are and see what a conversation looks like.
           </p>
