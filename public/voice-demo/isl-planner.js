@@ -85,15 +85,16 @@ const IRREGULAR = {
 };
 
 // English words with no ISL sign of their own in typical gloss.
-const DROP = new Set(["a", "an", "the", "is", "am", "are", "was", "were", "be", "been", "being", "do", "does", "did",
-  "to", "of", "will", "shall", "would", "very", "so", "really", "just", "quite"]);
+const DROP = new Set(["a", "an", "the", "is", "am", "are", "was", "were", "be", "been", "being"]);
 const AUX_HAVE = new Set(["have", "has", "had"]);
 const NEGATION = new Set(["not", "no", "never", "nothing", "nobody", "none"]);
 const TIME = new Set(["today", "tomorrow", "yesterday", "tonight", "now", "later", "soon", "morning", "afternoon", "evening", "night", "week", "month", "year", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "every"]);
 const WH = new Set(["what", "where", "who", "when", "why", "how", "which"]);
-const DROP_EXTRA = new Set(["and", "but", "or", "then", "also", "too", "at", "in", "on", "into", "for", "with", "from", "by",
-  "about", "this", "that", "these", "those", "some", "any", "there", "here", "it", "can", "could", "should", "may", "might",
-  "must", "please", "kindly", "um", "uh", "oh", "yeah", "going", "gonna", "let"]);
+// Keep meaningful words that have no sign as caption items. In particular, don't
+// silently erase requests, demonstratives, modal meaning, or relationships. Only
+// discard discourse fillers and English function words whose meaning is normally
+// carried by ISL word order and context.
+const DROP_EXTRA = new Set(["um", "uh", "oh", "yeah"]);
 const VERBS = new Set(["eat", "drink", "sleep", "sit", "stand", "write", "study", "work", "help", "stop", "paint", "exercise",
   "attack", "dream", "fall", "lock"]);
 

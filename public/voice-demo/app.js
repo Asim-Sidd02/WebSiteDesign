@@ -47,7 +47,7 @@ const HAND_GAP_MAX = 10;     // interior hand-tracking gaps up to this many fram
 const ACTIVE_EPS = 0.04;     // wrist travel (m) that counts as the sign having started
 const TRIM_MARGIN = 4;       // frames of rest kept before/after the active part of a sign
 const WRIST_MAX = THREE.MathUtils.degToRad(95);
-const SHOULDER_SHARE = 0.1;  // fraction of arm swing carried by the clavicle
+const SHOULDER_SHARE = 0.025; // keep clavicle and short sleeve deformation subtle
 // Natural relaxed finger curl (radians) for Thumb, Index, Middle, Ring, Little when no hand data.
 const RELAXED_CURL = [[0.12, 0.18, 0.12], [0.22, 0.3, 0.2], [0.28, 0.36, 0.24], [0.34, 0.42, 0.28], [0.4, 0.48, 0.32]];
 // Approximate facial expressions for emotion signs. Not validated by an ISL reviewer.
@@ -637,7 +637,9 @@ const solveArm = (out, side, frame, chestQ) => {
   const inChest = upperDir.clone().applyQuaternion(chestQ.clone().invert());
   const shoulderLocal = I().slerp(new THREE.Quaternion().setFromUnitVectors(rest.upper, inChest), SHOULDER_SHARE);
   const shoulderQ = chestQ.clone().multiply(shoulderLocal);
-  const upperQ = alignFrame(rest.upper, new THREE.Vector3(0, 0, 1), upperDir, foreDir);
+  // Keep the upper arm on the shortest swing from rest. Using the forearm as a
+  // roll reference twists the shoulder/sleeve when an imported elbow track is noisy.
+  const upperQ = swingTo(I(), rest.upper, upperDir);
   const lowerQ = swingTo(upperQ, rest.lower, foreDir);
   const hand = frame[cfg.hand];
   // Hand-tracking confidence: 1 = use tracked hand, 0 = relaxed hand following the forearm.

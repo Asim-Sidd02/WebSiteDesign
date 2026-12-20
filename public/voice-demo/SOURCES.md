@@ -14,6 +14,14 @@ Changes made: for each word label, several recordings were tracked with MediaPip
 
 The eight motions loud, quiet, happy, sad, beautiful, ugly, deaf, and blind were originally added as "SignSense-provided clips". Their source videos (in `public/SignVideos/`) are INCLUDE recordings from the Adjectives category, so they are attributed to INCLUDE here.
 
+## BridgeConn Sign Dictionary Dataset (ISL Bible Dictionary)
+
+Bridge Connectivity Solutions Pvt. Ltd., *Indian Sign Language Bible Dictionary (ISLV)*, distributed as the [Sign Dictionary Dataset](https://huggingface.co/datasets/lakshmi0110/sign-dictionary-isl). The dataset card identifies 3,077 lexical items and licenses the data under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Changes made: precomputed MediaPipe pose tracks were rescaled, mirrored to the SignSense avatar coordinate convention, and converted into avatar motion keyframes. Where those tracks did not have enough hand or body coverage, precomputed DWPose 2D landmarks were used as a lower-depth fallback. Source videos are not redistributed. The derived motion tracks from this dataset are licensed under CC BY-SA 4.0. This attribution does not imply endorsement by Bridge Connectivity Solutions.
+
+The dictionary contains lexical items (including some multiword entries), not a complete English-to-ISL translation model. A word's English gloss may not capture context, regional variation, non-manual grammar, or alternate signs. These avatar retargets have not been independently reviewed by a fluent ISL signer.
+
 ## Scope
 
 These are isolated word and phrase motion examples, not a trained general-purpose sign-language translation model. The demo arranges known signs with simple ISL word-order rules (time first, question words last) and shows words without a sign as captions. INCLUDE was recorded in Chennai, and ISL varies regionally. ISL grammar, regional variation, non-manual markers, context, and signer variation require review by Deaf ISL users and qualified language experts before real-world use. These motions have not been independently validated by a fluent ISL reviewer.

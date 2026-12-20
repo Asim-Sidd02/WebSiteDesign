@@ -75,6 +75,26 @@ The run ends by listing any labels that still failed.
 
 The sign counts shown on the website are read from `sign-index.json` when the site builds, so they update automatically.
 
+## Step 4: BridgeConn sign dictionary pose tracks
+
+The [BridgeConn Sign Dictionary Dataset](https://huggingface.co/datasets/lakshmi0110/sign-dictionary-isl) contains 3,077 lexical items and precomputed MediaPipe pose files. Its dataset card licenses the data CC BY-SA 4.0. The imported avatar motion tracks are therefore marked CC BY-SA 4.0 as well; keep the attribution in `public/voice-demo/SOURCES.md` with the tracks.
+
+Download every `shard_*-train.tar` file from the dataset into one folder, then install the pose parser and import:
+
+```powershell
+python -m pip install pose-format==0.15.0
+python scripts/import-isl-dictionary-poses.py C:\datasets\sign-dictionary-isl
+```
+
+The importer reads the transcript and precomputed pose data, skips words already represented by the existing CC BY 4.0 library, chooses the highest tracking-coverage recording for duplicate glosses, and writes only the derived avatar keyframes. Where MediaPipe body/hand coverage is insufficient, it can use the source DWPose 2D landmarks as a lower-depth fallback; those entries are marked in the index and sign dictionary. To retry recordings that have insufficient precomputed landmarks, install the MediaPipe dependencies and pass `--retry-videos`:
+
+```powershell
+python -m pip install mediapipe==0.10.21 opencv-python
+python scripts/import-isl-dictionary-poses.py C:\datasets\sign-dictionary-isl --retry-videos
+```
+
+The importer does not copy source videos into the website. Review the generated motions with fluent ISL signers before using them to communicate; the dictionary glosses do not encode all context, regional variants, grammar, or non-manual markers.
+
 Not usable here: CISLR (~4,700 words) and the Hugging Face ISL fingerspelling set are CC BY-NC (non-commercial only), and iSign is research-only. No openly licensed dataset currently provides a full A–Z fingerspelling alphabet as video (ISLAN is CC BY 4.0 but mostly still images), so unknown names are still shown as captions.
 
 ## Limitations

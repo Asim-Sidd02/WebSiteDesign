@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-type Entry = { word: string; label?: string; duration: number; source: string; topic: string };
+type Entry = { word: string; label?: string; duration: number; source: string; license?: string; tracking?: string; topic: string };
 
 const display = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 const norm = (s: string) => s.toLowerCase().trim().replace(/\s+/g, " ");
@@ -51,6 +51,8 @@ export default function SignDictionary() {
           label: e.label,
           duration: e.duration,
           source: e.source ?? "",
+          license: e.license,
+          tracking: e.tracking,
           topic: e.word.length === 1 ? "Alphabet" : e.topic || "Everyday",
         }));
         list.sort((a, b) => a.word.localeCompare(b.word));
@@ -210,11 +212,11 @@ export default function SignDictionary() {
           <div>
             <p className="label">Indian Sign Language dictionary</p>
             <h1 className="display mt-4 max-w-3xl text-[2.6rem] sm:mt-5 sm:text-7xl">
-              Every sign, on demand.
+              Explore ISL, sign by sign.
             </h1>
             <p className="mt-4 max-w-2xl text-[15px] leading-7 text-ink/60 sm:mt-6 sm:text-base">
-              Search the SignSense vocabulary and watch the 3D avatar sign each word. Every motion is based on real Deaf signers. Each word has
-              its own link, so you can share it.
+              Search recorded Indian Sign Language words and phrases, then watch the 3D avatar perform each available motion. Each entry has its
+              own link, so you can share it.
             </p>
           </div>
           <dl className="grid grid-cols-3 divide-x divide-ink/10 rounded-2xl border border-ink/10 bg-white text-center md:divide-x-0 md:border-0 md:bg-transparent md:text-right md:gap-8">
@@ -262,6 +264,11 @@ export default function SignDictionary() {
                       <p className="mt-4 border-y border-ink/10 py-4 text-sm text-ink/55 sm:mt-5">
                         Takes about <span className="font-medium text-ink">{seconds(current.duration)}</span> to sign
                       </p>
+                      {current.source && (
+                        <p className="mt-3 text-xs leading-5 text-ink/45">
+                          Source: {current.source}{current.tracking === "DWPose 2D fallback" && " · 2D pose fallback"}{current.license === "CC BY-SA 4.0" && <> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">license</a></>}
+                        </p>
+                      )}
                       <div className="mt-5 grid grid-cols-3 gap-2">
                         <button
                           onClick={() => play(current.word)}
